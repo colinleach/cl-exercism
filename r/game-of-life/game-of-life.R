@@ -1,5 +1,22 @@
-tick <- function(cells) {
+library(tidyverse)
 
+tick <- function(cells) {
+  # rows <- seq_len(nrow(cells))
+  # cols <- seq_len(ncol(cells))
+  combs <- expand_grid(rows = seq_len(nrow(cells)), cols = seq_len(ncol(cells))) |>
+    mutate(
+      cplx_coord = complex(rows, cols),
+      alive = get_val(cplx_coord, cells),
+      neighbors = get_neighbors(cplx_coord, cells))
+  
+}
+
+get_val <- function(z, cells) {
+  cells[Re(z), Im(z)]
+}
+
+get_neighbors(z, cells) {
+  
 }
 
 
